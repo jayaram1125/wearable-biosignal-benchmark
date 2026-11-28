@@ -1,0 +1,27 @@
+# Cuffless blood-pressure benchmark, first baseline on the PhysioNet Pulse Transit Time PPG
+# dataset (v1.1.0; 22 subjects x 3 activities = 66 records; fingertip PPG at 500 Hz; one OMRON cuff
+# reading at the start and end of each record). Protocol as in the PPG Cuffless Blood-Pressure
+# Architecture v0.2: subject-disjoint evaluation, calibration-free and calibrated tracks kept apart,
+# demographics never used silently. Nothing here is tuned.
+dataset: pttppg
+data_dir: datasets/pulse-transit-time-ppg/1.1.0
+records_file: RECORDS
+ppg_channel: pleth_6        # green PPG at the proximal phalanx (base of finger): closest analogue to a wrist green sensor
+acc_channels: [a_x, a_y, a_z]
+fs_record: 500
+fs_proc: 125                # processing rate after resampling
+window_s: 10
+stride_s: 5
+bandpass_hz: [0.5, 8.0]     # morphology-preserving band for BP features (wider than the heart-rate band)
+label: mean_start_end       # record label = mean of the start and end cuff readings
+quality:
+  acc_rms_max_g: 0.25       # same physical threshold as the heart-rate track (sedentary vs locomotion)
+  flat_fraction_max: 0.2
+  amp_ratio_max: 5.0
+  amp_ratio_min: 0.1
+ridge_alpha: 1.0
+calibration:
+  source_activity: sit      # calibrated track: one cuff reading from the subject's sitting record (start value)
+  test_activities: [walk, run]
+demographics_fields: [age, height, weight, gender]   # used ONLY by the explicit 'demo' baseline
+seed: 0
