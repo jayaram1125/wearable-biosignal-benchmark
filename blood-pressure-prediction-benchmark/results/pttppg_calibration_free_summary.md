@@ -1,6 +1,6 @@
 # pttppg · calibration-free track · leave-one-subject-out
 
-Run 2026-11-28T17:38:45Z · commit `8f6c6d725de8` · records 66 · subjects 22
+Run 2026-11-28T17:46:35Z · commit `1c8d036b0f55` · records 66 · subjects 22
 Preliminary, untuned. Fingertip PPG, one cuff reading per record end; protocol as in the PPG Cuffless Blood-Pressure Architecture v0.2.
 Research-grade comparison only; no clinical claim. Errors in mmHg against the OMRON cuff.
 
