@@ -26,3 +26,7 @@ Two observations the design predicted:
 Not yet run: KID-PPG (PyPI release has an unsatisfiable dependency pin; see issues), PaPaGei linear
 probe, processing candidates SP2–SP7, IEEE SPC 2015, WildPPG. Nothing here is tuned. No comparison to
 any commercial device is made or implied.
+- The gate's benefit depends on the estimator. The same 0.25 g gate improves the spectral method from
+  17.8 to 14.6 bpm but BeliefPPG only from 4.26 to 4.16, at a cost of 22 % coverage in both cases.
+  For a strong model a motion threshold is the wrong gate; a PPG-quality or model-uncertainty gate
+  (BeliefPPG exposes one) is the next experiment (issue #5). Per-activity BeliefPPG error is flat, 3.2–5.9 bpm.
