@@ -1,4 +1,6 @@
 
+Reproduce the gate trade-off without downloading the dataset: `python scripts/reproduce_gate_tradeoff.py` reads the committed per-window predictions and prints coverage and error on accepted and rejected windows for each motion threshold.
+
 ## Results · PPG-DaLiA · 15 subjects · 64,697 windows (8 s / 2 s)
 
 Gate: accelerometer RMS ≤ 0.25 g (gravity removed) plus flatline and amplitude checks, set from the

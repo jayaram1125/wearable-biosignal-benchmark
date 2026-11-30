@@ -54,6 +54,20 @@ python -m bp.run --config configs/bp_pttppg.yaml --track calibration_free
 
 Each folder's README gives the full instructions, methods and result tables.
 
+<<<<<<< HEAD
+=======
+## How this relates to existing open work
+
+None of the elements here is new on its own, and this repository builds on published work rather than replacing it.
+
+- **Open method comparison.** Sicbaldi et al. (2025) benchmarked the open-source heart-rate-from-PPG algorithms they could run (11 of 126 published) on public datasets and found accelerometer-aware and deep-learning methods more robust under motion, with BeliefPPG scoring best. This repository reproduces BeliefPPG as its first check and keeps that study's lesson: a method counts only if it can be run as released.
+- **Released models.** BeliefPPG (Bieri et al., 2023) and KID-PPG (Kechris et al., 2024) are published with code and trained weights. They are run here exactly as released; BeliefPPG is reproduced to within 0.01 bpm, KID-PPG is blocked by dependency pins (issue #1).
+- **Blood-pressure data and splits.** PulseDB (Wang et al., 2023) provides a large cleaned dataset with subject identifiers for cuffless blood-pressure benchmarking; PaPaGei (Pillai et al., 2025) provides an open PPG foundation model. This repository will use PulseDB as its development set and PaPaGei as a frozen-encoder baseline.
+- **Processing packages.** Widely used open PPG processing packages exist; a cross-package agreement check on the same windows is planned (issue #4).
+
+What this repository adds is the combination, under one public protocol: a reliability gate evaluated as a component, with coverage reported next to every error figure and a one-command reproduction of the full trade-off (`scripts/reproduce_gate_tradeoff.py`); heart rate and blood pressure on shared windowing, metrics and split modules; calibration-free and calibrated blood-pressure results kept apart with their floors measured; every run recorded by continuous integration with committed logs; and a planned path from the selected method to a device library with numerical-equivalence tests and a reference application. No comparison with any commercial product is made or implied.
+
+>>>>>>> 324964c (Add gate trade-off reproduction script and relation to existing open work)
 ## Related repositories
 
 - [wearable-biosignal-sdk](https://github.com/jayaram1125/wearable-biosignal-sdk): Kotlin signal-processing libraries that will reproduce the selected pipelines for Android and Wear OS.
