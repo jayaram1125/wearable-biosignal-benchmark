@@ -54,8 +54,6 @@ python -m bp.run --config configs/bp_pttppg.yaml --track calibration_free
 
 Each folder's README gives the full instructions, methods and result tables.
 
-<<<<<<< HEAD
-=======
 ## How this relates to existing open work
 
 None of the elements here is new on its own, and this repository builds on published work rather than replacing it.
@@ -67,7 +65,6 @@ None of the elements here is new on its own, and this repository builds on publi
 
 What this repository adds is the combination, under one public protocol: a reliability gate evaluated as a component, with coverage reported next to every error figure and a one-command reproduction of the full trade-off (`scripts/reproduce_gate_tradeoff.py`); heart rate and blood pressure on shared windowing, metrics and split modules; calibration-free and calibrated blood-pressure results kept apart with their floors measured; every run recorded by continuous integration with committed logs; and a planned path from the selected method to a device library with numerical-equivalence tests and a reference application. No comparison with any commercial product is made or implied.
 
->>>>>>> 324964c (Add gate trade-off reproduction script and relation to existing open work)
 ## Related repositories
 
 - [wearable-biosignal-sdk](https://github.com/jayaram1125/wearable-biosignal-sdk): Kotlin signal-processing libraries that will reproduce the selected pipelines for Android and Wear OS.
